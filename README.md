@@ -12,6 +12,8 @@ says what holds it up: a proof, an exact computation, a simulation, someone else
 This repository is the book and everything it stands on: the text, every script, every results file, and the tools made
 from it.
 
+[YouTube channel](https://youtube.com/@priceofagencybook?si=jSwd1eAAqN74hUBw)
+
 ## Read it
 
 | | |
