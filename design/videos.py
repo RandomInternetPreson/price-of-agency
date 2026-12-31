@@ -8,7 +8,7 @@ its title there, and the section of the web edition it tells (the address printe
 To add a video: add a line here, run `python design/build_web.py`, and paste the table this file prints into the README.
 """
 CHANNEL = 'https://www.youtube.com/@priceofagencybook'
-CREDIT = 'Scripts and the review of each cut: Claude (Anthropic). Animation and narration: ChatGPT (OpenAI), with a synthetic voice.'
+CREDIT = 'Directed by Aaron Alai. Scripts: Claude (Anthropic), adapted from the book. Animation and narration: ChatGPT (OpenAI), with a synthetic voice.'
 BOOK = 'https://randominternetpreson.github.io/price-of-agency/'
 
 VIDEOS = [
