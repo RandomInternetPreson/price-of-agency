@@ -61,7 +61,7 @@ for s in (0.5, 0.3):
 print()
 for n in (2, 4, 8, 64):
     g = gate_closed(10, 0.5, n)
-    print(f"reference kappa=10 s=0.5 n={n}: gate {g:.4f}; the knowledge is then right {g + (1 - g) / n:.4f} of the time")
+    print(f"reference kappa=10 s=0.5 n={n}: gate {g:.5f}; the knowledge is then right {g + (1 - g) / n:.4f} of the time")   # five places: 0.93548 must not be read as 0.9355 and rounded again
 x_inf = 10 * 0.5 / 0.5 + 9                                   # the closed form as n grows without bound
 print(f"reference kappa=10 s=0.5 limit of many options: gate {x_inf / (1 + x_inf):.4f}")
 print(f"reference kappa=1 s=0.5 any n: gate {gate_closed(1, 0.5, 8):.4f}")

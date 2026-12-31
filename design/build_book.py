@@ -319,7 +319,7 @@ def fix_blocks(blocks, state):
 
 # ------------------------------------------------------------------------------------------------ structure
 REPO = 'https://github.com/RandomInternetPreson/price-of-agency'
-DOI = '10.5281/zenodo.24599088'      # reserved on Zenodo for draft v0.50. A later draft is a new version there and gets its own: change it with the draft
+DOI = '10.5281/zenodo.24599087'      # the all-versions DOI: it always opens the newest draft, so it does not change with the draft. (v0.50 alone is 10.5281/zenodo.24599088.)
 
 
 def STEM(printed): return 'book_print' if printed else 'book'

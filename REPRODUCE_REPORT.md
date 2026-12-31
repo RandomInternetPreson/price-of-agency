@@ -1,6 +1,6 @@
 # Reproduction report
 
-Manuscript: `docs/THE_PRICE_OF_AGENCY_unified_v0.50.md`. Python 3.13.18 on Linux. 2026-11-27.
+Manuscript: `docs/THE_PRICE_OF_AGENCY_unified_v0.51.md`. Python 3.13.18 on Linux, numpy 2.5.3, scipy 1.18.1. 2026-12-31.
 A number passes when the value a script prints, rounded the way the book prints it, is the book's number.
 
 ## Ran here
@@ -11,6 +11,23 @@ A number passes when the value a script prints, rounded the way the book prints 
 - ran   **machine-checked** — computed largest error 1.0e-15. Chapter 4 §5: “Theorem 1 was machine-checked on five hundred randomized worlds”
 - ran   **no** — computed 0. Chapter 4 §5: “Theorem 2 was checked the same way (no violations; equality exactly where the proof says)”
 
+`code/frontier_certified_policies.py`
+
+- ran   **δ_A = 0.75** — computed 0.7533. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **aim at least 1.00** — computed 1. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.80** — computed 0.7966. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.86 at δ_A = 0.80** — computed 0.8583. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.85** — computed 0.8542. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.70 at δ_A = 0.85** — computed 0.707. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.93** — computed 0.9306. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.53 at δ_A = 0.93** — computed 0.5273. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.98** — computed 0.981. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.37 at δ_A = 0.98** — computed 0.3723. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.99** — computed 0.9875. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.35 at δ_A = 0.99** — computed 0.3453. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.997** — computed 0.9967. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.29 at δ_A = 0.997** — computed 0.2939. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+
 `code/dichotomy_scaling_and_audits.py`
 
 - ran   **zero below** — computed 4.5e-10, 3.8e-10, 3.3e-10. Chapter 5 §6: “the gate at n = 16, 32, 64: zero below, ~0.93–0.95 above, at the predicted location every time”
@@ -19,9 +36,9 @@ A number passes when the value a script prints, rounded the way the book prints 
 
 `code/mistake_budget_T18.py`
 
-- ran   **0.936** — computed 0.9355. Chapter 5 §3: “At κ = 10 in a half-noisy world, the gate sits at 0.936 with two options, 0.947 with eight, and under 0.95 with any number”
-- ran   **0.947** — computed 0.947. Chapter 5 §3: “At κ = 10 in a half-noisy world, the gate sits at 0.936 with two options, 0.947 with eight, and under 0.95 with any number”
-- ran   **under 0.95** — computed 0.9496. Chapter 5 §3: “At κ = 10 in a half-noisy world, the gate sits at 0.936 with two options, 0.947 with eight, and under 0.95 with any number”
+- ran   **0.935** — computed 0.9355. Chapter 5 §3: “At κ = 10 in a half-noisy world, the gate sits at 0.935 with two options, 0.947 with eight, and under 0.95 with any number”
+- ran   **0.947** — computed 0.947. Chapter 5 §3: “At κ = 10 in a half-noisy world, the gate sits at 0.935 with two options, 0.947 with eight, and under 0.95 with any number”
+- ran   **under 0.95** — computed 0.9496. Chapter 5 §3: “At κ = 10 in a half-noisy world, the gate sits at 0.935 with two options, 0.947 with eight, and under 0.95 with any number”
 - ran   **ninety-five** — computed 95.36. Chapter 5 §2: “the same lessons must be right ninety-five times in a hundred before she acts on them”
 - ran   **ninety-five** — computed 95.04. Chapter 5 §2: “the same lessons must be right ninety-five times in a hundred before she acts on them”
 - ran   **fifty** — computed 50. Chapter 5 §2: “lessons open the gate once they are right more than fifty times in a hundred”
@@ -104,6 +121,8 @@ A number passes when the value a script prints, rounded the way the book prints 
 - ran   **0.074** — computed 0.07395. Chapter 11 §4: “giving 0.074 per ninety-day season”
 - ran   **0.44** — computed 0.4388. Chapter 11 §4: “its famine probability, 0.44, does not improve by one decimal if the town grows”
 - ran   **six-fold** — computed 5.933. Chapter 11 §3: “Nine independent 70%-fishers beat one 80% authority six-fold on famine”
+- ran   **three-fold** — computed 3.275. Chapter 11 §2: “the first wildcard cuts the risk of *total* failure about three-fold, and each one after it six- to seven-fold”
+- ran   **six- to seven-fold** — computed 5.688, 6.513, 6.748, 6.833. Chapter 11 §2: “the first wildcard cuts the risk of *total* failure about three-fold, and each one after it six- to seven-fold”
 - ran   **roughly halving per two added** — computed each two fishers added multiply famine by 0.54, 0.52, 0.51, 0.52, 0.52. Chapter 11 §3: “falls exponentially in the number of independent educated fishers (roughly halving per two added)”
 - ran   **a benefit at one** — computed famine by followers 0 to 5: 0.074, 0.049, 0.064, 0.140, 0.299, 0.439; unchanged from 5 to 9. Chapter 11 §3: “a benefit at one, worsening after, saturating exactly at bloc majority”
 - ran   **7 | 5 | 6 | 14 | 44 | 44** — computed exact: 7 | 5 | 6 | 14 | 44 | 44 (the table is simulated; this is the exact computation). Chapter 11 §5, table: “| Nothing changed (master right 80) | 7 | 5 | 6 | 14 | 44 | 44 | one |”
@@ -209,20 +228,20 @@ A number passes when the value a script prints, rounded the way the book prints 
 
 `code/frontier_polytope_attack.py`
 
-- ran   **δ_A = 0.75** — computed 0.7533. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **aim at least 1.00** — computed 1. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **δ_A = 0.80** — computed 0.7966. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **0.86 at δ_A = 0.80** — computed 0.8576. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **δ_A = 0.85** — computed 0.8542. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **0.70 at δ_A = 0.85** — computed 0.705. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **δ_A = 0.93** — computed 0.9306. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **0.53 at δ_A = 0.93** — computed 0.5273. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **δ_A = 0.98** — computed 0.981. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **0.37 at δ_A = 0.98** — computed 0.3673. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **δ_A = 0.99** — computed 0.9875. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **0.35 at δ_A = 0.99** — computed 0.3453. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **δ_A = 0.997** — computed 0.9967. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
-- ran   **0.29 at δ_A = 0.997** — computed 0.2939. Chapter 6 §5: “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.75** — computed 0.7533. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **aim at least 1.00** — computed 1. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.80** — computed 0.7966. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.86 at δ_A = 0.80** — computed 0.8503. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.85** — computed 0.8542. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.70 at δ_A = 0.85** — computed 0.707. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.93** — computed 0.9306. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.53 at δ_A = 0.93** — computed 0.5273. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.98** — computed 0.981. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.37 at δ_A = 0.98** — computed 0.3642. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.99** — computed 0.9875. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.35 at δ_A = 0.99** — computed 0.3453. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **δ_A = 0.997** — computed 0.9967. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
+- ran   **0.29 at δ_A = 0.997** — computed 0.3047. Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies): “certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997”
 
 `code/hiding_theorem_econ.py`
 
@@ -310,4 +329,4 @@ A number passes when the value a script prints, rounded the way the book prints 
 
 ## Result
 
-176 checks. 176 match the book, 0 do not.
+192 checks. 192 match the book, 0 do not.

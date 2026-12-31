@@ -2,7 +2,7 @@
 
 *Freedom, measured. Theft, priced. No opinions required.*
 
-Aaron Alai, with Claude (Anthropic) as mathematical collaborator. Draft v0.50, November 2026. doi:[10.5281/zenodo.24599088](https://doi.org/10.5281/zenodo.24599088)
+Aaron Alai, with Claude (Anthropic) as mathematical collaborator. Draft v0.51, December 2026. doi:[10.5281/zenodo.24599087](https://doi.org/10.5281/zenodo.24599087) (every draft; the address opens the newest). What changed since v0.50: [`CHANGES.md`](CHANGES.md)
 
 The book runs on two assumptions: no one has perfect knowledge, and mistakes are inevitable. From those it builds two
 rulers for freedom (how little your circumstances predict you, and how much your actions have to do with what comes next),
@@ -12,8 +12,6 @@ says what holds it up: a proof, an exact computation, a simulation, someone else
 This repository is the book and everything it stands on: the text, every script, every results file, and the tools made
 from it.
 
-[YouTube channel](https://youtube.com/@priceofagencybook?si=jSwd1eAAqN74hUBw)
-
 ## Read it
 
 | | |
@@ -21,12 +19,36 @@ from it.
 | The designed edition, for a screen | [`design/book.pdf`](design/book.pdf) |
 | The designed edition, for two-sided printing | [`design/book_print.pdf`](design/book_print.pdf) |
 | The web edition, one file, works offline | [`web/the_price_of_agency.html`](https://randominternetpreson.github.io/price-of-agency/) |
-| The manuscript, plain text | [`docs/THE_PRICE_OF_AGENCY_unified_v0.50.md`](docs/THE_PRICE_OF_AGENCY_unified_v0.50.md) |
+| The manuscript, plain text | [`docs/THE_PRICE_OF_AGENCY_unified_v0.51.md`](docs/THE_PRICE_OF_AGENCY_unified_v0.51.md) |
 
 The book has two kinds of page. Sections 1 and 2 of every chapter are for every reader: an idea in plain words, then a
 story. The sections after them are the machinery (theorems, mathematics, models) and the receipts (code and records). In the
 PDF the machinery has a blue rule beside it and the receipts a double brass rule. In the web edition they are folded shut
 and open where they stand. A reader can go from the first page to the last on the unruled text alone.
+
+## Watch it
+
+The book's stories as short videos, each under a minute and a half, on the
+[YouTube channel](https://www.youtube.com/@priceofagencybook). Each one tells a story from the chapter named beside it and
+states one result from that chapter. The web edition links each video under its chapter's title.
+
+| The short | Tells | In the web edition |
+|---|---|---|
+| [What if the universe doesn't have to rig your choices?](https://www.youtube.com/shorts/4h9EMauQ09c) | Chapter 2 | [`#ch2`](https://randominternetpreson.github.io/price-of-agency/#ch2) |
+| [If nobody can predict your next move, are you free?](https://www.youtube.com/shorts/FkH45ImqtWQ) | Chapter 4 | [`#ch4-s2`](https://randominternetpreson.github.io/price-of-agency/#ch4-s2) |
+| [He paid for every hour. What did he take?](https://www.youtube.com/shorts/MPx0-gaLzv8) | Chapter 7 | [`#ch7-s2`](https://randominternetpreson.github.io/price-of-agency/#ch7-s2) |
+| [What's an hour worth when you only have two?](https://www.youtube.com/shorts/F2NmwCev2zY) | Chapter 7 | [`#ch7-s2`](https://randominternetpreson.github.io/price-of-agency/#ch7-s2) |
+| [A robber knows her every habit. Can three coin flips fool him?](https://www.youtube.com/shorts/4V32O4zbMb4) | Chapter 9 | [`#ch9-s2`](https://randominternetpreson.github.io/price-of-agency/#ch9-s2) |
+| [What happens when everyone follows the best fisherman in town?](https://www.youtube.com/shorts/pwim7H0ml_0) | Chapter 11 | [`#ch11`](https://randominternetpreson.github.io/price-of-agency/#ch11) |
+| [What happens when 931 fishing boats trust the same forecast?](https://www.youtube.com/shorts/lzSIu7nKI3s) | Chapter 11 | [`#ch11`](https://randominternetpreson.github.io/price-of-agency/#ch11) |
+| [He's right 85% of the time. Why does following him double the risk of famine?](https://www.youtube.com/shorts/XF2SXLEkfcI) | Chapter 11 | [`#ch11`](https://randominternetpreson.github.io/price-of-agency/#ch11) |
+| [Why does training the worst fisherman triple the risk of famine?](https://www.youtube.com/shorts/rkTd1aRjusc) | Chapter 11 | [`#ch11`](https://randominternetpreson.github.io/price-of-agency/#ch11) |
+| [Every fisherman makes the right call. Why does the town starve?](https://www.youtube.com/shorts/bB4SLWs_rzo) | Chapter 11 | [`#ch11`](https://randominternetpreson.github.io/price-of-agency/#ch11) |
+| [Your shift moved from Thursday to Friday. Who decided?](https://www.youtube.com/shorts/Gwj9nlv4vEU) | Chapter 13 | [`#ch13-s2`](https://randominternetpreson.github.io/price-of-agency/#ch13-s2) |
+| [Your boss can change tomorrow's shift. Does your paycheck cover the cost?](https://www.youtube.com/shorts/R2KKV6Tk4u0) | Chapter 13 | [`#ch13-s2`](https://randominternetpreson.github.io/price-of-agency/#ch13-s2) |
+| [He found gold. Why does he get a say in how your school is run?](https://www.youtube.com/shorts/CMl-QM2AeRU) | Part V | [`#partV`](https://randominternetpreson.github.io/price-of-agency/#partV) |
+
+Scripts and the review of each cut: Claude (Anthropic). Animation and narration: ChatGPT (OpenAI), with a synthetic voice.
 
 ## Use it
 
@@ -89,7 +111,7 @@ replaced it. Refuted claims stay in the book, marked.
 | `code/rig/` | the long runs (GPU tournaments, stress simulations, the household model in general equilibrium), with their results |
 | `code/field/` | the tests on the Federal Reserve's household survey, with their results. The survey files are public and are not copied here |
 | `figures/` | the figures the scripts draw |
-| `design/` | the designed edition: `build_book.py` makes the PDFs and `build_web.py` the web edition, both from the manuscript |
+| `design/` | the designed edition: `build_book.py` makes the PDFs and `build_web.py` the web edition, both from the manuscript; `videos.py` lists the short videos |
 | `web/` | the web edition and the calculator |
 | `reproduce.py` | the check described above |
 
@@ -119,8 +141,8 @@ next draft and stays in the book.
 ## To cite it
 
 Aaron Alai, with Claude (Anthropic) as mathematical collaborator. *The Price of Agency: Freedom, measured. Theft, priced. No
-opinions required.* Draft v0.50, 2026. https://github.com/RandomInternetPreson/price-of-agency ·
-doi:10.5281/zenodo.24599088
+opinions required.* Draft v0.51, 2026. https://github.com/RandomInternetPreson/price-of-agency ·
+doi:10.5281/zenodo.24599087
 
 [`CITATION.cff`](CITATION.cff) holds the same in machine-readable form.
 

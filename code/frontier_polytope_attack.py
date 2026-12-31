@@ -10,6 +10,12 @@ frontier at that delta_A. Two one-parameter families of choice pattern:
   (b) the sage's own row p(f=a|e) w.p. mu, uniform otherwise
 The pointwise max over families is reported against the old mixing-sage
 candidate curve (Ch 6's first kept corpse) at equal delta_A.
+
+The optimizer is local, so which optimum each start reaches depends on the
+machine and the library version: two runs can differ in the second decimal.
+Every point any run returns is still a floor. The best strategy found so far
+for each printed point is kept and re-measured, without a search, by
+frontier_certified_policies.py.
 """
 import sys, numpy as np
 sys.path.insert(0, __file__.rsplit('/', 1)[0])

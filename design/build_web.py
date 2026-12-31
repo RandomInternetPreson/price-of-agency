@@ -21,12 +21,22 @@ WEB = os.path.join(ROOT, 'web')
 sys.path.insert(0, HERE)
 import mathmap as MM
 import figures as FIG
+import videos as VID
 import build_book as BB
 from build_book import E, M, R, F, VOCAB, flat, tag_kind, strip_brackets, cut_at_bracket, track_of, PART_TITLES, REPO, DOI
 
 NOTE = {M: 'The machinery, for those who want it', R: 'The receipts, for anyone who trusts nothing',
         F: 'Fenced: a conjecture, and nothing later depends on it'}
 esc = html.escape
+
+
+def watch(where):
+    """the line under a chapter's title that names the short videos made from it (design/videos.py). A link, not a load:
+    the page still asks the network for nothing until the reader chooses to leave it."""
+    vs = VID.at(where)
+    if not vs: return ''
+    links = ''.join('<li><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>' % (VID.url(v), esc(v['title'])) for v in vs)
+    return '<div class="watch"><p>%s</p><ol>%s</ol></div>' % ('Watch the short' if len(vs) == 1 else 'Watch the shorts', links)
 
 
 def RawI(s): return {'t': 'RawInline', 'c': ['html', s]}
@@ -112,7 +122,8 @@ def make_pictures():
         src = os.path.join(HERE, 'fig', fig['file']); stem = os.path.splitext(fig['file'])[0]; svg = os.path.join(out, stem + '.svg')
         if fig['file'].endswith('.tex'):
             with tempfile.TemporaryDirectory() as tmp:
-                open(os.path.join(tmp, 'd.tex'), 'w', encoding='utf-8').write(tikz_preamble() + '\\input{%s}\n\\end{document}\n' % src.replace('\\', '/'))
+                shutil.copy(src, os.path.join(tmp, 'drawing.tex'))                 # beside d.tex: some TeX installations refuse to read a file by its full path
+                open(os.path.join(tmp, 'd.tex'), 'w', encoding='utf-8').write(tikz_preamble() + '\\input{drawing.tex}\n\\end{document}\n')
                 r = subprocess.run(['xelatex', '-interaction=nonstopmode', '-halt-on-error', 'd.tex'], cwd=tmp, capture_output=True, text=True, errors='replace')
                 if r.returncode != 0: print(r.stdout[-1500:]); raise SystemExit('drawing failed: ' + fig['file'])
                 subprocess.run(['pdftocairo', '-svg', os.path.join(tmp, 'd.pdf'), svg], check=True)
@@ -247,7 +258,7 @@ def build(md_path):
         if m:
             close(); p = next(o for o in outline if o['kind'] == 'part' and o['num'] == m.group(1))
             lst = ''.join('<li><a href="#%s"><span class="n">%s</span>%s</a></li>' % (c['label'], c['num'], esc(c['title'])) for c in p['chapters'])
-            out.append(RawB('<section class="part" id="%s"><header class="partopen"><p class="kicker">Part %s</p><h2>%s</h2><ol class="partlist">%s</ol></header>' % (p['label'], p['num'], esc(p['title']), lst)))
+            out.append(RawB('<section class="part" id="%s"><header class="partopen"><p class="kicker">Part %s</p><h2>%s</h2><ol class="partlist">%s</ol>%s</header>' % (p['label'], p['num'], esc(p['title']), lst, watch(p['label']))))
             open_tags.append('</section>'); state['chapter'] = 'part' + p['num']; chap = None; continue
         m = re.match(r'^Chapter (\d+)\.\s+(.*)$', title)
         if m or title.startswith('Coda.') or title == 'APPENDICES':
@@ -261,7 +272,7 @@ def build(md_path):
             if chap['sections']:
                 head += '<nav class="route" aria-label="The sections of this chapter"><ol>' + ''.join(
                     '<li class="%s"><a href="#%s"><span class="n">§%s</span>%s</a></li>' % (s['track'], s['label'], s['sec'], esc(short(s['title']))) for s in chap['sections']) + '</ol></nav>'
-            out.append(RawB(head + '</header>')); open_tags.append('</article>')
+            out.append(RawB(head + watch(chap['label']) + '</header>')); open_tags.append('</article>')
             if key == 'appx':
                 out.append(RawB('<div class="ruled receipts"><p class="tracknote">%s</p>' % NOTE[R])); open_tags.append('</div>')
             continue
@@ -310,7 +321,7 @@ def build(md_path):
         else: toc.append('<li class="tocfront"><a href="#%s">%s</a></li>' % (o['label'], 'Coda: ' + esc(o['title']) if o['num'] == 'coda' else 'Appendices'))
     year = time.strftime('%Y'); month = time.strftime('%B %Y')
     page = (PAGE.replace('@CSS@', CSS).replace('@JS@', JS).replace('@VERSION@', version).replace('@MONTH@', month).replace('@YEAR@', year)
-            .replace('@REPO@', REPO).replace('@DOI@', DOI).replace('@TOC@', '\n'.join(toc)).replace('@BODY@', body_html))
+            .replace('@REPO@', REPO).replace('@DOI@', DOI).replace('@CHANNEL@', VID.CHANNEL).replace('@CREDIT@', esc(VID.CREDIT)).replace('@TOC@', '\n'.join(toc)).replace('@BODY@', body_html))
     os.makedirs(WEB, exist_ok=True)
     open(os.path.join(WEB, 'index.html'), 'w', encoding='utf-8').write(page)
 
@@ -382,6 +393,8 @@ h3 .n, .route .n, .partlist .n, .toc .n { font-family:var(--sans); font-weight:4
 .route ol { list-style:none; margin:1.1rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.35rem .5rem; font-size:.8rem; }
 .route a { display:block; color:var(--ink); text-decoration:none; padding:.2rem .55rem .22rem .6rem; background:var(--panel); border-left:3px solid transparent; }
 .route a:hover { background:#eae9e5; } .route .n { margin-right:.35rem; }
+.watch { font-family:var(--sans); font-size:.8rem; margin:1rem 0 0; display:flex; flex-wrap:wrap; gap:.1rem .7rem; align-items:baseline; } .watch p { margin:0; color:var(--muted); white-space:nowrap; }
+.watch ol { list-style:none; margin:0; padding:0; flex:1 1 20rem; } .watch li { margin:0 0 .12rem; } .watch a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--hair); text-underline-offset:.18em; } .watch a:hover { text-decoration-color:var(--ink); } .partopen .watch { margin-bottom:1.5rem; }
 .route .machinery a { border-left-color:var(--mach); } .route .receipts a { border-left:5px double var(--rcpt); } .route .fenced a { border-left:3px dashed var(--fence); }
 .essayhead { font-size:1.6rem; font-weight:400; margin-bottom:1rem; }
 /* sections and drawers */
@@ -494,6 +507,7 @@ PAGE = r'''<!doctype html>
 <p>&copy; @YEAR@ Aaron Alai. The text and figures may be copied, translated and built on, for any purpose, with credit (<a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a>). The code may be used for anything (MIT).</p>
 <p>The physics it stands on: arXiv:2608.00124 and arXiv:2608.18886.</p>
 <p>This page was built from the manuscript by <code>design/build_web.py</code>. It loads nothing from the network and keeps no count of its readers. <a href="calculator.html">A ruler for your own schedule</a> is the book&rsquo;s first instrument, and works the same way.</p>
+<p>The book&rsquo;s stories as short videos: <a href="@CHANNEL@" target="_blank" rel="noopener noreferrer">youtube.com/@priceofagencybook</a>. @CREDIT@</p>
 </footer>
 </div>
 <script>@JS@</script>

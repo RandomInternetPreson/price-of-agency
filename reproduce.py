@@ -61,7 +61,7 @@ def digits(printed):
 
 WORDS = {'zero': 0, 'none': 0, 'no': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'twenty': 20,
          'a week': 7, 'a third': 1 / 3, 'one third': 1 / 3, 'seven tenths': 0.7, 'halved': 0.5, 'doubles': 2, 'ninety-five': 95, 'fifty': 50, 'five hundred': 500, 'twenty-fold': 20,
-         'six-fold': 6, 'ten times': 10, 'refuted': 0}
+         'six-fold': 6, 'three-fold': 3, 'ten times': 10, 'refuted': 0}
 
 
 def eq(get, printed, scale=1.0, tol=None):
@@ -81,6 +81,14 @@ def within(get, lo, hi, printed):
     def test(out):
         v = get(out); v = v if isinstance(v, list) else [v]
         return all(lo <= x <= hi for x in v), ', '.join(_f(x) for x in v[:6]), printed
+    return test, printed
+
+
+def atleast(get, printed):
+    """a floor: the value the script prints, rounded the way the book prints it, is at least the book's number"""
+    def test(out):
+        got = get(out); want = float(re.search(r'-?\d+(?:\.\d+)?', printed.replace(',', '')).group(0))
+        return got >= want - 0.5 * 10 ** -digits(printed) - 1e-9, _f(got), printed
     return test, printed
 
 
@@ -107,6 +115,11 @@ FAST = [
         holds(lambda o: g(r'max \|error\| = (\S+)')(o) < 1e-12, lambda o: 'largest error %s' % _f(g(r'max \|error\| = (\S+)')(o)), 'machine-checked')]),
     ('Chapter 4 §5', 'Theorem 2 was checked the same way (no violations; equality exactly where the proof says)', [
         eq(g(r'T2 complementarity, \d+ instances: violations = (\d+)'), 'no')])]),
+ ('code/frontier_certified_policies.py', 1, [
+    ('Chapter 6 §5', 'certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997', [
+        t for mu_line, d, a in ((r'fam b mu=1\.00', '0.75', '1.00'), (r'fam b mu=0\.90', '0.80', '0.86'), (r'fam b mu=0\.75', '0.85', '0.70'), (r'fam a mu=0\.25', '0.93', '0.53'),
+                                (r'fam b mu=0\.25', '0.98', '0.37'), (r'fam a mu=0\.10', '0.99', '0.35'), (r'fam b mu=0\.10', '0.997', '0.29'))
+        for t in (eq(g('certified ' + mu_line + r'\s+delta_A=(\S+)'), 'δ_A = ' + d), atleast(g('certified ' + mu_line + r'\s+delta_A=\S+\s+aim=(\S+)'), a + ' at δ_A = ' + d if a != '1.00' else 'aim at least 1.00'))])]),
  ('code/dichotomy_scaling_and_audits.py', 1, [
     ('Chapter 5 §6', 'the gate at n = 16, 32, 64: zero below, ~0.93–0.95 above, at the predicted location every time', [
         within(allof(r'below-gate (\S+)'), 0, 1e-6, 'zero below'),
@@ -114,8 +127,8 @@ FAST = [
     ('Chapter 4 §5', 'additionally stress-tested at alphabet sizes up to 64', [
         within(allof(r'max T2 violation (\S+)'), -1, 1e-12, 'stress-tested')])]),
  ('code/mistake_budget_T18.py', 1, [
-    ('Chapter 5 §3', 'At κ = 10 in a half-noisy world, the gate sits at 0.936 with two options, 0.947 with eight, and under 0.95 with any number', [
-        eq(g(r'reference kappa=10 s=0\.5 n=2: gate (\S+);'), '0.936'), eq(g(r'reference kappa=10 s=0\.5 n=8: gate (\S+);'), '0.947'),
+    ('Chapter 5 §3', 'At κ = 10 in a half-noisy world, the gate sits at 0.935 with two options, 0.947 with eight, and under 0.95 with any number', [
+        eq(g(r'reference kappa=10 s=0\.5 n=2: gate (\S+);'), '0.935'), eq(g(r'reference kappa=10 s=0\.5 n=8: gate (\S+);'), '0.947'),
         within(g(r'reference kappa=10 s=0\.5 n=64: gate (\S+);'), 0.947, 0.95, 'under 0.95')]),
     ('Chapter 5 §2', 'the same lessons must be right ninety-five times in a hundred before she acts on them', [
         eq(g(r'n=8: gate \S+; the knowledge is then right (\S+)'), 'ninety-five', scale=100, tol=0.6),
@@ -194,6 +207,9 @@ FAST = [
     ('Chapter 11 §4', 'giving 0.074 per ninety-day season', [eq(g(r'^independent: (\S+)'), '0.074')]),
     ('Chapter 11 §4', 'its famine probability, 0.44, does not improve by one decimal if the town grows', [eq(g(r'^hub: (\S+)'), '0.44')]),
     ('Chapter 11 §3', 'Nine independent 70%-fishers beat one 80% authority six-fold on famine', [eq(ratio(g(r'^hub: (\S+)'), g(r'^independent: (\S+)')), 'six-fold')]),
+    ('Chapter 11 §2', 'the first wildcard cuts the risk of *total* failure about three-fold, and each one after it six- to seven-fold', [
+        eq(ratio(g(r'^shared-tutor covert 0 starvation (\S+)'), g(r'^shared-tutor covert 1 starvation (\S+)')), 'three-fold'),
+        within(lambda o: (lambda v: [a / b for a, b in zip(v[1:], v[2:])])(allof(r'^shared-tutor covert \d starvation (\S+)')(o)), 5.5, 7.0, 'six- to seven-fold')]),
     ('Chapter 11 §3', 'falls exponentially in the number of independent educated fishers (roughly halving per two added)', [
         holds(lambda o: (lambda v: all(0.45 < v[i + 1] / v[i] < 0.6 for i in range(len(v) - 1)))(allof(r'^N \d+ famine (\S+)')(o)),
               lambda o: 'each two fishers added multiply famine by ' + ', '.join('%.2f' % (b / a) for a, b in zip(allof(r'^N \d+ famine (\S+)')(o), allof(r'^N \d+ famine (\S+)')(o)[1:])), 'roughly halving per two added')]),
@@ -283,10 +299,10 @@ LONG = [
 
 LONG += [
  ('code/frontier_polytope_attack.py', 300, [
-    ('Chapter 6 §5', 'certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997', [
+    ('Chapter 6 §5, the search run again (it lands within 0.02 of each printed floor; the floors themselves are checked above, from the stored strategies)', 'certified floor under the true frontier: aim at least 1.00 at δ_A = 0.75; 0.86 at δ_A = 0.80; 0.70 at δ_A = 0.85; 0.53 at δ_A = 0.93; 0.37 at δ_A = 0.98; 0.35 at δ_A = 0.99; 0.29 at δ_A = 0.997', [
         t for mu_line, d, a in ((r'fam b mu=1\.00', '0.75', '1.00'), (r'fam b mu=0\.90', '0.80', '0.86'), (r'fam b mu=0\.75', '0.85', '0.70'), (r'fam a mu=0\.25', '0.93', '0.53'),
                                 (r'fam b mu=0\.25', '0.98', '0.37'), (r'fam a mu=0\.10', '0.99', '0.35'), (r'fam b mu=0\.10', '0.997', '0.29'))
-        for t in (eq(g(mu_line + r'\s+delta_A=(\S+)'), 'δ_A = ' + d), eq(g(mu_line + r'\s+delta_A=\S+\s+aim_min=\S+\s+aim_max>=(\S+)'), a + ' at δ_A = ' + d if a != '1.00' else 'aim at least 1.00'))])]),
+        for t in (eq(g(mu_line + r'\s+delta_A=(\S+)'), 'δ_A = ' + d), eq(g(mu_line + r'\s+delta_A=\S+\s+aim_min=\S+\s+aim_max>=(\S+)'), a + ' at δ_A = ' + d if a != '1.00' else 'aim at least 1.00', tol=0.02))])]),
  ('code/hiding_theorem_econ.py', 400, [
     ('Chapter 13 §2C', 'is produced by a town of Tomases and Nadias at aim 0.07 — and, identically, by the sage, acting on perfect knowledge of the future through a half-reliable world, at aim 1.00', [
         eq(g(r'^\s+0\.50\s+\S+\s+(\S+)'), '0.07'), eq(g(r'^\s+0\.50\s+\S+\s+\S+\s+(\S+)'), '1.00')]),
@@ -424,7 +440,10 @@ def main(argv):
         print(s, flush=True); lines.append(s)
 
     say('# Reproduction report'); say()
-    say('Manuscript: `docs/%s`. Python %s on %s. %s.' % (os.path.basename(md), platform.python_version(), platform.system(), time.strftime('%Y-%m-%d')))
+    def lib(name):
+        try: return '%s %s' % (name, __import__(name).__version__)
+        except Exception: return '%s not installed' % name
+    say('Manuscript: `docs/%s`. Python %s on %s, %s, %s. %s.' % (os.path.basename(md), platform.python_version(), platform.system(), lib('numpy'), lib('scipy'), time.strftime('%Y-%m-%d')))
     say('A number passes when the value a script prints, rounded the way the book prints it, is the book\'s number.'); say()
     work = tempfile.mkdtemp(prefix='price_of_agency_')
     try:

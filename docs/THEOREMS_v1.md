@@ -282,8 +282,12 @@ sources give N_eff = 1 at any N: same heads, same individual accuracy,
 higher accuracy without bloc formation), then a rise and exact saturation
 at bloc majority (5 of 9), where the hub decides everything (0.439,
 N-independent). Small listening helps; bloc formation poisons.
-(iv) WILDCARD INSURANCE: in the shared-tutor town, each covert fisher cuts
-starvation ~6× (0.833 → 0.00015 at c=5) for ~0.23 boats/day of yield —
+(iv) WILDCARD INSURANCE: in the shared-tutor town, the first covert fisher
+cuts starvation 3.3× (0.833 → 0.254) and each later one 5.7×, 6.5×, 6.7×,
+6.8× (→ 0.00015 at c=5; the factor tends to 1/0.525³ = 6.9) for ~0.23
+boats/day of yield [corrected 2026-12-31: this entry and the book through
+v0.50 said "~6× each"; the first cut is smaller because a famine rate of
+0.833 is near its ceiling] —
 interior optimum under any combined yield-survival criterion. In the
 private-tutor town, covert fishers strictly INCREASE starvation
 (6.7e-13 → 5.5e-10): decorrelation insurance is worthless, indeed
@@ -1050,7 +1054,8 @@ added to the audit (k, l, m).
   e2107828118: Seattle's Secure Scheduling ordinance, difference-in-differences against the same employers in 24 metro areas; net
   −11 pp short notice, −13 pp unpaid last-minute changes, −10 pp material hardship, +11 pp good sleep, +7 pp happiness; no
   significant effect on psychological distress; on-call −7 pp (P ≈ 0.07). Williams, Lambert, Kesavan et al. 2018 (Stable Scheduling
-  Study, Gap): 28 stores, 19 treatment / 9 control by random assignment, Nov 2015–Aug 2016; median sales +7%, labor productivity
+  Study, Gap): 28 stores, 19 treatment / 9 control, Nov 2015–Aug 2016 [corrected 2026-12-31: 25 of the 28 were assigned at
+  random; the 3 pretest stores stayed in treatment (report p. 13)]; median sales +7%, labor productivity
   +5%, +$6.20 revenue per labor hour. Schneider and Harknett 2019, ASR: association of schedule instability with distress, sleep
   and unhappiness stronger than that of wages (wording confirmed from the Shift Project's release; sample size from a secondary
   page). Mani, Mullainathan, Shafir and Zhao 2013, Science: ≈13 IQ points, comparable to a lost night's sleep (university release).
@@ -1104,7 +1109,9 @@ added to the audit (k, l, m).
   from 50% (p = .41); rich-favor/middle-oppose adopted 37%, middle-favor/rich-oppose adopted 26% (p = .05). *Schneider and
   Harknett 2019 (ASR)*: 27,792 hourly retail and food-service workers at 80 large companies; unstable schedules "much more
   strongly associated" with distress, poor sleep, unhappiness than low wages. *Williams, Lambert, Kesavan et al. 2018*: 28 stores
-  (15 Bay Area, 13 Chicago), 19 treatment / 9 control at random, Nov 2015–Aug 2016; median sales +7%; labor productivity +5%
+  (15 Bay Area, 13 Chicago), 19 treatment / 9 control, Nov 2015–Aug 2016 [corrected 2026-12-31: the 25 stores outside the
+  pretest were assigned at random and the 3 Bay Area pretest stores stayed in treatment (report p. 13); the report's own
+  summary, p. 6, says 19 were randomly assigned, which is the wording the book followed through v0.50]; median sales +7%; labor productivity +5%
   (+$6.20 per labor hour); $2.9 M added revenue over 35 weeks; only out-of-pocket cost ≈ $31,200; overall turnover unchanged,
   retention of experienced associates up; control stores already had two-week notice and no on-calls. *Mani et al. 2013
   (Science 341:976)*: lab n = 101/100/96 per experiment; 464 sugarcane farmers in 54 villages; effect ≈ 13 IQ points, comparable

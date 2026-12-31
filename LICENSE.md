@@ -14,8 +14,8 @@ Attribution 4.0 International licence. Its full text is in [`LICENSE-TEXT`](LICE
 You may copy, reprint, translate, excerpt and build on any of it, for any purpose, if you give credit. Credit means:
 
 > Aaron Alai, with Claude (Anthropic) as mathematical collaborator. *The Price of Agency: Freedom, measured. Theft,
-> priced. No opinions required.* Draft v0.50, 2026. https://github.com/RandomInternetPreson/price-of-agency ·
-> doi:10.5281/zenodo.24599088
+> priced. No opinions required.* Draft v0.51, 2026. https://github.com/RandomInternetPreson/price-of-agency ·
+> doi:10.5281/zenodo.24599087
 
 and a note of what you changed, if you changed anything.
 

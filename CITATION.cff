@@ -4,9 +4,9 @@ title: "The Price of Agency"
 authors:
   - family-names: Alai
     given-names: Aaron
-version: "0.50"
-date-released: 2026-11-27
-doi: 10.5281/zenodo.24599088
+version: "0.51"
+date-released: 2026-12-31
+doi: 10.5281/zenodo.24599087
 repository-code: "https://github.com/RandomInternetPreson/price-of-agency"
 license:
   - CC-BY-4.0
@@ -24,7 +24,7 @@ preferred-citation:
     - family-names: Alai
       given-names: Aaron
   year: 2026
-  edition: "Draft v0.50"
+  edition: "Draft v0.51"
   notes: "With Claude (Anthropic) as mathematical collaborator."
-  doi: 10.5281/zenodo.24599088
+  doi: 10.5281/zenodo.24599087
   url: "https://github.com/RandomInternetPreson/price-of-agency"

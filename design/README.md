@@ -41,7 +41,7 @@ chapter's sections with their pages. The book's tags ([PROVEN], [EXACT], …) ar
 - `samples/` — the three treatments tried on Chapter 5 before one was chosen (tinted bands, the ledger rule, two voices).
 
 ## What is not in the manuscript
-The key to the page marks (in "How to read this book"), the two-line notes in the left column where a marked passage begins,
+The key to the page marks (in "How to read this book"), the web edition's "Watch the short" lines, the two-line notes in the left column where a marked passage begins,
 the "Story resumes: page N" pointers, the twenty-six figure captions, the words inside the figures, and the cover. Everything
 else is the manuscript, word for word.
 
@@ -84,6 +84,8 @@ receipts or fenced, `figures.py` for where each picture goes. The differences ar
 - The page loads nothing from the network: no fonts, no scripts, no counters. Its `Content-Security-Policy` line tells the
   browser to refuse any connection but the page's own pictures. Type falls back through Palatino to the reader's serif.
 - There is no index and there are no page numbers; the contents and the browser's own search do that work.
+- Under the title of a chapter that has one, a line names the short videos made from its story and links them
+  (`videos.py` is the list). A link is not a load: the page still asks the network for nothing. The PDFs carry no such line.
 
 `web/calculator.html` is written by hand and is not built from anything. It shares the page's look and its rule about the
 network.

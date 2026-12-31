@@ -25,9 +25,9 @@ import os, re, sys, glob, shutil, zipfile, fnmatch
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # ---- top level: files and whole folders
-TOP_FILES = ['README.md', 'CITATION.cff', 'reproduce.py', 'REPRODUCE.bat', 'REPRODUCE_REPORT.md', 'make_release.py', '.gitignore', '.gitattributes']
+TOP_FILES = ['README.md', 'CHANGES.md', 'CITATION.cff', 'reproduce.py', 'REPRODUCE.bat', 'REPRODUCE_REPORT.md', 'make_release.py', '.gitignore', '.gitattributes']
 LICENSE_FILES = ['LICENSE', 'LICENSE.md', 'LICENSE-TEXT.md', 'LICENSE-CODE.md', 'LICENSE-CODE', 'LICENSE-TEXT']
-FOLDERS = ['code', 'figures', 'design', 'web']
+FOLDERS = ['code', 'figures', 'design', 'web', '.github']      # .github holds the workflow that publishes web/ to GitHub Pages
 SKIP = ['.venv', '.venv_reproduce', '__pycache__', '*.pyc', '*.aux', '*.log', '*.out', 'RESULTS_TO_SEND']
 # design/samples holds the three page designs that were compared before one was chosen: working material
 SKIP_PATHS = ['design/samples']

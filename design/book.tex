@@ -7,12 +7,12 @@
 {\fontsize{14}{20}\selectfont\itshape Freedom, measured. Theft, priced.\\No opinions required.}\par\vspace{2.6in}
 {\sffamily\fontsize{11}{15}\selectfont Aaron Alai}\par\vspace{3pt}
 {\sffamily\fontsize{9}{13}\selectfont\color{muted}with Claude (Anthropic) as mathematical collaborator}\par\vspace{0.5in}
-{\sffamily\fontsize{8}{11}\selectfont\color{muted}Draft v0.50}}
+{\sffamily\fontsize{8}{11}\selectfont\color{muted}Draft v0.51}}
 \clearpage\thispagestyle{empty}\vspace*{\fill}
 \noindent\parbox[b]{\textwidth}{\raggedright\sffamily\fontsize{7.8}{11.4}\selectfont\color{ink}
-\textbf{The Price of Agency.} Draft v0.50, November 2026.\par\vspace{7pt}
+\textbf{The Price of Agency.} Draft v0.51, December 2026.\par\vspace{7pt}
 Every script, results file and preregistration named in this book is in its repository:\\ \url{https://github.com/RandomInternetPreson/price-of-agency}\par\vspace{7pt}
-To cite it: Aaron Alai, with Claude (Anthropic) as mathematical collaborator, \textit{The Price of Agency: Freedom, measured. Theft, priced. No opinions required.} Draft v0.50, 2026. \url{https://github.com/RandomInternetPreson/price-of-agency} \ doi:10.5281/zenodo.24599088\par\vspace{7pt}
+To cite it: Aaron Alai, with Claude (Anthropic) as mathematical collaborator, \textit{The Price of Agency: Freedom, measured. Theft, priced. No opinions required.} Draft v0.51, 2026. \url{https://github.com/RandomInternetPreson/price-of-agency} \ doi:10.5281/zenodo.24599087\par\vspace{7pt}
 \textcopyright\ 2026 Aaron Alai. The text and figures may be copied, translated and built on, for any purpose, with credit (Creative Commons Attribution 4.0 International). The code may be used for anything (MIT).\par\vspace{7pt}
 The physics it stands on: arXiv:2608.00124 and arXiv:2608.18886.\par\vspace{7pt}
 The cover: two hundred and fifty mornings under Vera's second wiring (Chapter 9).\par\vspace{7pt}
@@ -194,8 +194,9 @@ cannot all survive contact with experiment. Stated plainly:
 
 Experiments violate Bell's inequalities. Therefore at least one
 assumption is false. Physicists mostly shop between abandoning the
-first (resulting in spooky action) and abandoning single outcomes altogether (resulting in many
-worlds). The third exit --- that measurement independence fails, not by
+first (resulting in spooky action) and abandoning the single outcome
+that the second takes for granted (resulting in many worlds, which is
+itself deterministic). The third exit --- that measurement independence fails, not by
 cosmic conspiracy but lawfully and partially --- was long treated as the
 disreputable door. Then in 2010, Michael Hall asked the question that
 changes the register of the whole debate: \emph{if you take the third exit,
@@ -696,7 +697,7 @@ eviction --- and the gate moves to}
 \noindent \emph{recovering \(e^{\ast} = 1-s\) exactly at \(\kappa = 1\) and rising with \(\kappa\).} The second
 term is the case where both sources are wrong --- paid once by the
 conformist, \(\kappa\) times by the self-directed --- and it keeps the number of
-options in the formula: more ways to be wrong, a higher gate. At \(\kappa = 10\) in a half-noisy world, the gate sits at 0.936
+options in the formula: more ways to be wrong, a higher gate. At \(\kappa = 10\) in a half-noisy world, the gate sits at 0.935
 with two options, 0.947 with eight, and under 0.95 with any number:
 near-perfect knowledge required before independence is rational. The consequence deserves
 plain statement: \textbf{a person can stand well above the education gate
@@ -1044,6 +1045,10 @@ their class.
 \item
   \texttt{code/\allowbreak{}frontier\_\allowbreak{}polytope\_\allowbreak{}attack.\allowbreak{}py} --- the re-attack of the frontier by
   fixed choice pattern; every output point is an exact strategy.
+\item
+  \texttt{code/\allowbreak{}frontier\_\allowbreak{}certified\_\allowbreak{}policies.\allowbreak{}py} --- the seven printed floors, each
+  kept as one strategy and measured by arithmetic alone, with no search:
+  the same numbers on every machine.
 \item
   \texttt{code/\allowbreak{}figure\_\allowbreak{}plane\_\allowbreak{}and\_\allowbreak{}frontier\_\allowbreak{}v2.\allowbreak{}py} --- the redrawn figure.
 \item
@@ -1626,7 +1631,7 @@ bent tells him how often she'll ride the riverside \emph{across a year};
 it does not tell him where she'll be \emph{today}, and today is when a
 robbery has to happen.
 
-\bookfigurewidefloat{fig/wirings_routes.pdf}{9.1}{Vera's two wirings: two hundred and fifty mornings under each, every route drawn. The habits are the same and the flips are the same. Only what the flips decide differs. A picture of the story with simulated mornings; the exact floors are Figure 9.2. The cover shows the second wiring.}
+\bookfigurewidefloat{fig/wirings_routes.pdf}{9.1}{Vera's two wirings: two hundred and fifty mornings under each, every route drawn. The habits are the same and the flips are the same. Only what the flips decide differs: all eight districts are open to her under both wirings, and under the first it is habit, not the flips, that settles which one she rides on a given morning. A picture of the story with simulated mornings; the exact floors are Figure 9.2. The cover shows the second wiring.}
 
 Why ``enough flips to cover the day's real options'' is the magic
 amount: one flip picks freely between 2, two flips among 4, three
@@ -2102,8 +2107,9 @@ master, the tutors, sometimes the birds themselves. He follows
 hunches. He is right far less often, and on ordinary days he is a
 small tax on the town's catch. But on mirage days --- when every
 trained head sails to the same empty sea --- the wildcard is somewhere
-else. In the shared-tutor town, each wildcard cuts the risk of
-\emph{total} failure about six-fold. He will never make the town rich:
+else. In the shared-tutor town, the first wildcard cuts the risk of
+\emph{total} failure about three-fold, and each one after it six- to
+seven-fold. He will never make the town rich:
 wildcards insure subsistence, not prosperity. The town that keeps a
 few eats less and starves never. And one warning the arithmetic
 insists on: in a town whose fishers already err each in their own
@@ -2630,7 +2636,7 @@ would be worth looking for.
 
 \plainsect{Why the self-anointed rule}{sec-why-the-self-anointed-rule}
 
-\emph{This part in one paragraph.} Where nobody can check an answer,
+\emph{This part in one paragraph.} Where nobody can yet check an answer,
 whoever holds standing supplies it. That is how a self-anointed few
 come to decide the largest parts of other people's lives --- whose time
 may be taken, what a fair schedule is, what consent is worth --- and it
@@ -2932,9 +2938,10 @@ Whether payroll pays the instability back was then asked of a national
 survey directly (§2D). At equal schooling and age, the households
 whose hours the employer varies are paid less, not more --- full-time
 workers included --- and in the year the same person's hours pass into
-the employer's hands, household income does not rise. It was not
-priced in. And where steadier schedules were assigned by lot, the
-stores that gave them sold more. It was not even paying.
+the employer's hands, household income does not rise. The instability
+was not priced in. And where steadier schedules were assigned by lot,
+the stores that gave them sold more. The instability was not even
+paying.
 
 \textbf{Third --- the deep one: the consent he cites was purchased with the
 very currency he took.} An agreement's validity rests on the agency
@@ -3010,9 +3017,9 @@ others. Seattle required its large retail and food chains to post
 schedules two weeks ahead and to pay for late changes; set beside
 workers at the same chains in twenty-four other cities, Seattle's had
 fewer short-notice schedules, less hardship and better sleep. And one
-national retailer assigned twenty-eight stores by lot, nineteen to
-steadier schedules and nine to business as usual. The steadier stores
-sold 7 percent more.
+national retailer ran an experiment in twenty-eight stores, nineteen on
+steadier schedules and nine on business as usual, twenty-five of them
+assigned by lot. Median sales at the steadier stores rose 7 percent.
 
 What the files show is what she said: the harm follows the hand on
 the eraser, not the variation. The counts, the tests that were written
@@ -3300,12 +3307,13 @@ workers there were compared, before and after, with workers at the
 same chains in twenty-four other metropolitan areas (Harknett,
 Schneider and Irwin 2021). Relative to those cities, short-notice
 schedules fell 11 points and unpaid last-minute changes 13 --- and
-material hardship fell 10 points and sound sleep rose 11. And when
-twenty-eight stores of one national retailer were assigned by lot ---
-nineteen to steadier schedules, nine to business as usual --- the
-steadier stores' sales rose 7 percent over the thirty-five weeks of
-the trial, and each hour of their labor brought in 5 percent more
-(Williams, Lambert, Kesavan and colleagues 2018). That second result
+material hardship fell 10 points and sound sleep rose 11. And in an
+experiment at twenty-eight stores of one national retailer --- nineteen
+on steadier schedules, nine on business as usual, twenty-five of them
+assigned by lot --- the steadier stores' median sales rose 7 percent
+over the thirty-five weeks of the trial, and each hour of their labor
+brought in 5 percent more (Williams, Lambert, Kesavan and colleagues
+2018). That second result
 answers a question the first two leave open: what steadiness costs to
 provide. The experimenters put the added revenue at 2.9 million
 dollars and the out-of-pocket cost at about 31,000. In that experiment
@@ -4591,7 +4599,7 @@ arithmetic.
 
 \setlength{\parskip}{7pt}\setlength{\parindent}{0pt}
 
-\noindent\ledgerput{{\tracknotefont \textbf{The receipts}\\for anyone who\\trusts nothing}}The repository: \url{https://github.com/RandomInternetPreson/price-of-agency}; this draft, doi:10.\allowbreak{}5281/\allowbreak{}zenodo.\allowbreak{}24599088. Every path printed in this book --- \texttt{code/\allowbreak{}}, \texttt{docs/\allowbreak{}}, \texttt{figures/\allowbreak{}}, \texttt{design/\allowbreak{}} --- is a path inside it, and a claim is cited by the book's title, its draft number and that address.
+\noindent\ledgerput{{\tracknotefont \textbf{The receipts}\\for anyone who\\trusts nothing}}The repository: \url{https://github.com/RandomInternetPreson/price-of-agency}; every draft, doi:10.\allowbreak{}5281/\allowbreak{}zenodo.\allowbreak{}24599087, which opens the newest. Every path printed in this book --- \texttt{code/\allowbreak{}}, \texttt{docs/\allowbreak{}}, \texttt{figures/\allowbreak{}}, \texttt{design/\allowbreak{}} --- is a path inside it, and a claim is cited by the book's title, its draft number and that address.
 
 A. The theorem file --- docs/\allowbreak{}THEOREMS\_\allowbreak{}v1.\allowbreak{}md, tags intact.
 
