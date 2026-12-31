@@ -2,6 +2,10 @@
 
 Each published draft stays on Zenodo under its own number. This file says what the next one changed and why.
 
+## After v0.51 was published, 31 December 2026
+
+The credit for the short videos, in the README, the web edition and `design/videos.py`, now reads: Directed by Aaron Alai. Scripts: Claude (Anthropic), adapted from the book. Animation and narration: ChatGPT (OpenAI), with a synthetic voice. Nothing else changed, and the draft number is the same. The files in the Zenodo record of v0.51 keep the earlier wording until the next draft.
+
 ## Draft v0.51, December 2026 (from v0.50, November 2026)
 
 Three corrections, four passages reworded so that they read one way only, one check made independent of the machine it

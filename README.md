@@ -48,7 +48,7 @@ states one result from that chapter. The web edition links each video under its 
 | [Your boss can change tomorrow's shift. Does your paycheck cover the cost?](https://www.youtube.com/shorts/R2KKV6Tk4u0) | Chapter 13 | [`#ch13-s2`](https://randominternetpreson.github.io/price-of-agency/#ch13-s2) |
 | [He found gold. Why does he get a say in how your school is run?](https://www.youtube.com/shorts/CMl-QM2AeRU) | Part V | [`#partV`](https://randominternetpreson.github.io/price-of-agency/#partV) |
 
-Scripts and the review of each cut: Claude (Anthropic). Animation and narration: ChatGPT (OpenAI), with a synthetic voice.
+Directed by Aaron Alai. Scripts: Claude (Anthropic), adapted from the book. Animation and narration: ChatGPT (OpenAI), with a synthetic voice.
 
 ## Use it
 
