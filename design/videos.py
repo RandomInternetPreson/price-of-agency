@@ -14,6 +14,7 @@ BOOK = 'https://randominternetpreson.github.io/price-of-agency/'
 VIDEOS = [
     dict(where='ch2',   id='4h9EMauQ09c', anchor='ch2',     title="What if the universe doesn't have to rig your choices?"),
     dict(where='ch4',   id='FkH45ImqtWQ', anchor='ch4-s2',  title='If nobody can predict your next move, are you free?'),
+    dict(where='ch5',   id='HqnPhKLUgk0', anchor='ch5-s2',  title="She took every driving lesson. Why can't you tell?"),
     dict(where='ch7',   id='MPx0-gaLzv8', anchor='ch7-s2',  title='He paid for every hour. What did he take?'),
     dict(where='ch7',   id='F2NmwCev2zY', anchor='ch7-s2',  title="What's an hour worth when you only have two?"),
     dict(where='ch9',   id='4V32O4zbMb4', anchor='ch9-s2',  title='A robber knows her every habit. Can three coin flips fool him?'),
@@ -27,7 +28,7 @@ VIDEOS = [
     dict(where='partV', id='CMl-QM2AeRU', anchor='partV',   title='He found gold. Why does he get a say in how your school is run?'),
 ]
 
-NAMES = {'ch2': 'Chapter 2', 'ch4': 'Chapter 4', 'ch7': 'Chapter 7', 'ch9': 'Chapter 9', 'ch11': 'Chapter 11', 'ch13': 'Chapter 13', 'partV': 'Part V'}
+NAMES = {'ch2': 'Chapter 2', 'ch4': 'Chapter 4', 'ch5': 'Chapter 5', 'ch7': 'Chapter 7', 'ch9': 'Chapter 9', 'ch11': 'Chapter 11', 'ch13': 'Chapter 13', 'partV': 'Part V'}
 
 
 def url(v): return 'https://www.youtube.com/shorts/' + v['id']
