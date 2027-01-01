@@ -36,6 +36,7 @@ states one result from that chapter. The web edition links each video under its 
 |---|---|---|
 | [What if the universe doesn't have to rig your choices?](https://www.youtube.com/shorts/4h9EMauQ09c) | Chapter 2 | [`#ch2`](https://randominternetpreson.github.io/price-of-agency/#ch2) |
 | [If nobody can predict your next move, are you free?](https://www.youtube.com/shorts/FkH45ImqtWQ) | Chapter 4 | [`#ch4-s2`](https://randominternetpreson.github.io/price-of-agency/#ch4-s2) |
+| [She took every driving lesson. Why can't you tell?](https://www.youtube.com/shorts/HqnPhKLUgk0) | Chapter 5 | [`#ch5-s2`](https://randominternetpreson.github.io/price-of-agency/#ch5-s2) |
 | [He paid for every hour. What did he take?](https://www.youtube.com/shorts/MPx0-gaLzv8) | Chapter 7 | [`#ch7-s2`](https://randominternetpreson.github.io/price-of-agency/#ch7-s2) |
 | [What's an hour worth when you only have two?](https://www.youtube.com/shorts/F2NmwCev2zY) | Chapter 7 | [`#ch7-s2`](https://randominternetpreson.github.io/price-of-agency/#ch7-s2) |
 | [A robber knows her every habit. Can three coin flips fool him?](https://www.youtube.com/shorts/4V32O4zbMb4) | Chapter 9 | [`#ch9-s2`](https://randominternetpreson.github.io/price-of-agency/#ch9-s2) |
